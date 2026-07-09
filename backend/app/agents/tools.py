@@ -235,13 +235,19 @@ def edit_interaction_tool(
         if status and status not in allowed_statuses:
             return f"Error: Status must be one of {allowed_statuses}."
             
-        update_payload = InteractionUpdate(
-            type=type,
-            status=status,
-            date=date_obj,
-            summary=summary,
-            details=details
-        )
+        update_dict = {}
+        if type is not None:
+            update_dict["type"] = type
+        if status is not None:
+            update_dict["status"] = status
+        if date_obj is not None:
+            update_dict["date"] = date_obj
+        if summary is not None:
+            update_dict["summary"] = summary
+        if details is not None:
+            update_dict["details"] = details
+            
+        update_payload = InteractionUpdate(**update_dict)
         
         updated = crud_interaction.update_interaction(db, db_obj=interaction, obj_in=update_payload)
         return f"Success: Updated interaction ID {updated.id} successfully."

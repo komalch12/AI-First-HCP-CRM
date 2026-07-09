@@ -3,6 +3,13 @@ from pydantic import AnyHttpUrl, validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
+import os
+from pathlib import Path
+
+# Resolve absolute path to the backend/.env file
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
+env_path = BASE_DIR / ".env"
+
 class Settings(BaseSettings):
     PROJECT_NAME: str = "AI-First Life Science CRM (HCP)"
     API_V1_STR: str = "/api/v1"
@@ -23,7 +30,7 @@ class Settings(BaseSettings):
     ]
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=env_path,
         env_file_encoding="utf-8",
         case_sensitive=True,
         extra="ignore"

@@ -17,7 +17,7 @@ from app.agents.graph import (
 )
 from app.agents.mock_agent import run_mock_agent
 from app.models.user import User
-from app.core.config import settings
+from app.core.config import settings, env_path
 from app.services.groq import groq_service
 
 logger = logging.getLogger(__name__)
@@ -290,7 +290,6 @@ def update_settings(
     settings.GROQ_API_KEY = key
     
     # Persist to local .env
-    env_path = "c:\\AI-CRM(HCP)\\backend\\.env"
     try:
         with open(env_path, "r", encoding="utf-8") as f:
             lines = f.readlines()
