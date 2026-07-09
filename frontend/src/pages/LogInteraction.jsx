@@ -261,8 +261,12 @@ const LogInteraction = () => {
 
   // Helper to parse the JSON details structure
   const parseDetails = (detailsStr) => {
+    if (!detailsStr) {
+      return { discussion: '' };
+    }
     try {
-      return JSON.parse(detailsStr);
+      const parsed = JSON.parse(detailsStr);
+      return parsed || { discussion: '' };
     } catch (e) {
       return { discussion: detailsStr }; // Fallback for raw text
     }
