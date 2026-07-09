@@ -1,0 +1,48 @@
+# OS Files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# IDEs
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+var/
+db.sqlite3
+*.sqlite
+*.db
+*.log
+python_env/
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+.eslintcache
+.yarn/
+.pnpm-store/
+
+# Environments
+.env
+.env.production
+.env.development
+.env.*.local
+!*.example
+
+# Docker
+.docker-ignored/

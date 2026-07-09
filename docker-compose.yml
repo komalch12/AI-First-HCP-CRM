@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: ai_crm_db
+    restart: always
+    environment:
+      POSTGRES_USER: crm_user
+      POSTGRES_PASSWORD: crm_password
+      POSTGRES_DB: ai_crm
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crm_user -d ai_crm"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ai_crm_backend
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://crm_user:crm_password@db:5432/ai_crm
+      - PROJECT_NAME=AI-First Life Science CRM (HCP)
+      - API_V1_STR=/api/v1
+      - SECRET_KEY=supersecretjwtkeythatshouldbechangedinproduction1234567890
+      - ACCESS_TOKEN_EXPIRE_MINUTES=11520 # 8 days
+      - GROQ_API_KEY=your_groq_api_key_here
+      - LLM_MODEL=gemma2-9b-it
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+      - /app/venv  # Prevents overriding virtualenv in container if mounted locally
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ai_crm_frontend
+    restart: always
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:8000/api/v1
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules # Prevents overriding node_modules in container if mounted locally
+
+volumes:
+  postgres_data:
